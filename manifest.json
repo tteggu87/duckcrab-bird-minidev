@@ -1,0 +1,62 @@
+{
+  "system": "DuckCrab + Neon",
+  "benchmark": "BIRD Mini-Dev 2026-10-28 Revised (Mini-Dev 1024)",
+  "date": "2026-12-22",
+  "strict_zero_gold_leakage": true,
+  "results": {
+    "sqlite": {
+      "strict_ex_pct": 94.6,
+      "strict_ex_correct": 473,
+      "total": 500,
+      "pred_errors": 0,
+      "conservative_record_pct": 94.4
+    },
+    "mysql": {
+      "strict_ex_pct": 94.0,
+      "strict_ex_correct": 470,
+      "total": 500,
+      "pred_errors": 0,
+      "gold_errors": 1
+    },
+    "postgresql": {
+      "strict_ex_pct": 94.8,
+      "strict_ex_correct": 474,
+      "total": 500,
+      "pred_errors": 0,
+      "gold_errors": 0
+    },
+    "overall": {
+      "strict_ex_pct": 94.47,
+      "total_matches": 1417,
+      "total_queries": 1500,
+      "pred_errors": 0
+    }
+  },
+  "paired_ablation_sqlite": {
+    "neon_standalone_strict_ex_pct": 90.0,
+    "neon_standalone_correct": 450,
+    "duckcrab_strict_ex_pct": 94.6,
+    "duckcrab_correct": 473,
+    "net_lift_pp": 4.6,
+    "mcnemar_exact_p": 0.000191,
+    "discordant_pairs": {
+      "duckcrab_fixed": 30,
+      "duckcrab_regressed": 7
+    }
+  },
+  "prediction_files_sha256": {
+    "predictions_sqlite.jsonl": "7790300945f9de7f13fe35079c25b8d989d51c391aec36fee8bbec0e88203e81",
+    "predictions_mysql.jsonl": "a46742ab1a712762043382663814d2d8b21f83f9fb575dfdf28f6d1c10fbacc1",
+    "predictions_postgresql.jsonl": "9afc57796aef338393d0b07863d514bb1c4b121a97eeec6a02ca95b814e613d2"
+  },
+  "dataset_files_sha256": {
+    "mini_dev_mysql.jsonl": "4012f6afbcbe12733e64ac563192ff80d87a2664d55f41fe55a3bc71e15cfdc6",
+    "mini_dev_postgresql.jsonl": "ff8b561724d8e643bc906434e9e612cc43a782a385764f1c288ffe82c73cbc2c"
+  },
+  "engines": {
+    "sqlite": "SQLite 3 (Python sqlite3, 30s timeout)",
+    "mysql": "MySQL 26.10.0 (75/75 tables loaded, 30s timeout)",
+    "postgresql": "PostgreSQL 16.14 (75/75 tables loaded, 30s timeout)"
+  },
+  "affiliation": "tteggu87, Independent"
+}
