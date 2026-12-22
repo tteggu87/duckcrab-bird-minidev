@@ -3,21 +3,21 @@
 Technical report and full 1,500-query SQL prediction archive for **DuckCrab + Neon** on the **2026-10-28 revised BIRD Mini-Dev (`Mini-Dev 1024`)** benchmark across **SQLite**, **MySQL**, and **PostgreSQL**.
 
 - **Author / Affiliation**: `tteggu87`, Independent
-- **Evaluation Date**: December 21–22, 2026
-- **Protocol**: Strict Zero Gold Leakage during all SQL generation, agentic tool loops, and multi-dialect verification.
+- **Evaluation Date**: December 21–23, 2026
+- **Protocol**: Strict Zero Gold Leakage during all SQL generation, agentic tool loops, execution-grounded witness verification, and multi-dialect checks.
 
 ## 1. Headline Results (Strict Official Execution Accuracy `set == set`)
 
 | Engine | Strict EX (%) | Matches | Pred SQL Errors | Gold SQL Errors |
 |---|---:|---:|---:|---:|
-| **SQLite** | **94.60%** | 473 / 500 | 0 | 0 |
-| **MySQL** | **94.00%** | 470 / 500 | 0 | 1 |
-| **PostgreSQL** | **94.80%** | 474 / 500 | 0 | 0 |
-| **3-Dialect Overall** | **94.47%** | **1,417 / 1,500** | **0** | **1** |
+| **SQLite** | **95.40%** | 477 / 500 | 0 | 0 |
+| **MySQL** | **95.00%** | 475 / 500 | 0 | 1 |
+| **PostgreSQL** | **95.80%** | 479 / 500 | 0 | 0 |
+| **3-Dialect Overall** | **95.40%** | **1,431 / 1,500** | **0** | **1** |
 
-- **SQLite note**: Evaluated on the same 30-second-timeout strict `set == set` harness used for the paired ablation below (`473/500 = 94.60%`; normalized set EX `475/500 = 95.00%`).
-- **MySQL note**: Evaluated against live local **MySQL 26.10.0** (`75/75` tables loaded from official `MINIDEV_mysql/BIRD_dev.sql`, 30s timeout). `0` prediction errors; `1` reference gold query errored/timed out and received `0` credit. Normalized set EX is `95.60%` (`478/500`).
-- **PostgreSQL note**: Evaluated against live local **PostgreSQL 16.14** (`75/75` tables loaded from official `MINIDEV_postgresql/BIRD_dev.sql`, 30s timeout). `0` prediction errors, `0` gold errors. Normalized set EX is `95.40%` (`477/500`).
+- **SQLite note**: Evaluated on the same 30-second-timeout strict `set == set` harness (`477/500 = 95.40%`; normalized set EX `479/500 = 95.80%`; `0` errors, `0` timeouts).
+- **MySQL note**: Evaluated against live local **MySQL 26.10.0** (`75/75` tables loaded from official `MINIDEV_mysql/BIRD_dev.sql`, 30s timeout). `0` prediction errors; `1` reference gold query errored/timed out and received `0` credit. Normalized set EX is `96.60%` (`483/500`).
+- **PostgreSQL note**: Evaluated against live local **PostgreSQL 16.14** (`75/75` tables loaded from official `MINIDEV_postgresql/BIRD_dev.sql`, 30s timeout). `0` prediction errors, `0` gold errors. Normalized set EX is `96.40%` (`482/500`).
 
 ## 2. Paired Ablation: `Neon` Standalone vs. `DuckCrab + Neon` (SQLite Full 500)
 
@@ -35,16 +35,16 @@ To isolate the semantic-layer and MCP ergonomics contribution of **DuckCrab** fr
 |---|---:|---:|---:|---:|
 | `california_schools` | 49 | 41 / 49 (83.67%) | 44 / 49 (89.80%) | 45 / 49 (91.84%) |
 | `card_games` | 69 | 67 / 69 (97.10%) | 67 / 69 (97.10%) | 67 / 69 (97.10%) |
-| `codebase_community` | 31 | 29 / 31 (93.55%) | 28 / 31 (90.32%) | 29 / 31 (93.55%) |
-| `debit_card_specializing` | 14 | 13 / 14 (92.86%) | 14 / 14 (100.00%) | 11 / 14 (78.57%) |
+| `codebase_community` | 31 | 29 / 31 (93.55%) | 29 / 31 (93.55%) | 29 / 31 (93.55%) |
+| `debit_card_specializing` | 14 | 14 / 14 (100.00%) | 14 / 14 (100.00%) | 13 / 14 (92.86%) |
 | `european_football_2` | 31 | 31 / 31 (100.00%) | 30 / 31 (96.77%) | 30 / 31 (96.77%) |
 | `financial` | 46 | 45 / 46 (97.83%) | 44 / 46 (95.65%) | 43 / 46 (93.48%) |
-| `formula_1` | 55 | 51 / 55 (92.73%) | 50 / 55 (90.91%) | 52 / 55 (94.55%) |
-| `student_club` | 37 | 33 / 37 (89.19%) | 32 / 37 (86.49%) | 33 / 37 (89.19%) |
-| `superhero` | 50 | 50 / 50 (100.00%) | 49 / 50 (98.00%) | 50 / 50 (100.00%) |
+| `formula_1` | 55 | 53 / 55 (96.36%) | 52 / 55 (94.55%) | 54 / 55 (98.18%) |
+| `student_club` | 37 | 34 / 37 (91.89%) | 33 / 37 (89.19%) | 34 / 37 (91.89%) |
+| `superhero` | 50 | 50 / 50 (100.00%) | 50 / 50 (100.00%) | 50 / 50 (100.00%) |
 | `thrombosis_prediction` | 86 | 84 / 86 (97.67%) | 83 / 86 (96.51%) | 84 / 86 (97.67%) |
 | `toxicology` | 32 | 29 / 32 (90.62%) | 29 / 32 (90.62%) | 30 / 32 (93.75%) |
-| **Total** | **500** | **473 / 500 (94.60%)** | **470 / 500 (94.00%)** | **474 / 500 (94.80%)** |
+| **Total** | **500** | **477 / 500 (95.40%)** | **475 / 500 (95.00%)** | **479 / 500 (95.80%)** |
 
 ## 4. Method Overview
 
@@ -68,9 +68,9 @@ All 1,500 predicted SQL queries are included in this repository for independent 
 
 | File | Records | SHA-256 |
 |---|---:|---|
-| `predictions_sqlite.jsonl` | 500 | `7790300945f9de7f13fe35079c25b8d989d51c391aec36fee8bbec0e88203e81` |
-| `predictions_mysql.jsonl` | 500 | `a46742ab1a712762043382663814d2d8b21f83f9fb575dfdf28f6d1c10fbacc1` |
-| `predictions_postgresql.jsonl` | 500 | `9afc57796aef338393d0b07863d514bb1c4b121a97eeec6a02ca95b814e613d2` |
+| `predictions_sqlite.jsonl` | 500 | `958629d7b504110c1e8e8dbee8bfe5914f0ad4d89a2311392145bc4bcfae7992` |
+| `predictions_mysql.jsonl` | 500 | `562e0272aeced8ee6cad3179535fec8cff7ea50bda07190880114ea32a2d2a6d` |
+| `predictions_postgresql.jsonl` | 500 | `f6fce48f6e6259f26694c1379f146bd643517caee4b71824ee05f040021009b2` |
 | `manifest.json` | metadata | see file |
 
 Official 2026-10-28 dataset checksums verified during evaluation:

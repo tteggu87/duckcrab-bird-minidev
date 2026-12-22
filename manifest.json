@@ -1,33 +1,41 @@
 {
   "system": "DuckCrab + Neon",
   "benchmark": "BIRD Mini-Dev 2026-10-28 Revised (Mini-Dev 1024)",
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "strict_zero_gold_leakage": true,
   "results": {
     "sqlite": {
-      "strict_ex_pct": 94.6,
-      "strict_ex_correct": 473,
+      "strict_ex_pct": 95.4,
+      "strict_ex_correct": 477,
+      "norm_ex_pct": 95.8,
+      "norm_ex_correct": 479,
       "total": 500,
       "pred_errors": 0,
-      "conservative_record_pct": 94.4
+      "gold_errors": 0
     },
     "mysql": {
-      "strict_ex_pct": 94.0,
-      "strict_ex_correct": 470,
+      "strict_ex_pct": 95.0,
+      "strict_ex_correct": 475,
+      "norm_ex_pct": 96.6,
+      "norm_ex_correct": 483,
       "total": 500,
       "pred_errors": 0,
       "gold_errors": 1
     },
     "postgresql": {
-      "strict_ex_pct": 94.8,
-      "strict_ex_correct": 474,
+      "strict_ex_pct": 95.8,
+      "strict_ex_correct": 479,
+      "norm_ex_pct": 96.4,
+      "norm_ex_correct": 482,
       "total": 500,
       "pred_errors": 0,
       "gold_errors": 0
     },
     "overall": {
-      "strict_ex_pct": 94.47,
-      "total_matches": 1417,
+      "strict_ex_pct": 95.4,
+      "total_matches": 1431,
+      "norm_ex_pct": 96.27,
+      "norm_total_matches": 1444,
       "total_queries": 1500,
       "pred_errors": 0
     }
@@ -45,9 +53,9 @@
     }
   },
   "prediction_files_sha256": {
-    "predictions_sqlite.jsonl": "7790300945f9de7f13fe35079c25b8d989d51c391aec36fee8bbec0e88203e81",
-    "predictions_mysql.jsonl": "a46742ab1a712762043382663814d2d8b21f83f9fb575dfdf28f6d1c10fbacc1",
-    "predictions_postgresql.jsonl": "9afc57796aef338393d0b07863d514bb1c4b121a97eeec6a02ca95b814e613d2"
+    "predictions_sqlite.jsonl": "958629d7b504110c1e8e8dbee8bfe5914f0ad4d89a2311392145bc4bcfae7992",
+    "predictions_mysql.jsonl": "562e0272aeced8ee6cad3179535fec8cff7ea50bda07190880114ea32a2d2a6d",
+    "predictions_postgresql.jsonl": "f6fce48f6e6259f26694c1379f146bd643517caee4b71824ee05f040021009b2"
   },
   "dataset_files_sha256": {
     "mini_dev_mysql.jsonl": "4012f6afbcbe12733e64ac563192ff80d87a2664d55f41fe55a3bc71e15cfdc6",
